@@ -81,9 +81,7 @@ public class MovingObstacle : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            SceneManager.LoadScene(
-                SceneManager.GetActiveScene().buildIndex
-            );
+            GameUI.Fail("Sliced by a blade!");
         }
     }
 }

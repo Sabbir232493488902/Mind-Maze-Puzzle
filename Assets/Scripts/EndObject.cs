@@ -16,7 +16,8 @@ public class EndObject : MonoBehaviour
             }
             else
             {
-                Debug.Log("No more scenes!");
+                if (GameUI.Instance != null)
+                    GameUI.Instance.ShowWin();
             }
         }
     }

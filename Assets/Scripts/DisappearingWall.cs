@@ -65,9 +65,7 @@ public class DisappearingWall : MonoBehaviour
     {
         if (isVisible && other.CompareTag("Player"))
         {
-            SceneManager.LoadScene(
-                SceneManager.GetActiveScene().buildIndex
-            );
+            GameUI.Fail("Zapped by a laser!");
         }
     }
 }

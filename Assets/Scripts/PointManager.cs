@@ -1,16 +1,42 @@
 using UnityEngine;
+using TMPro;
 
+// Counts collected crystals and gives bonus time for each one.
 public class PointManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public static PointManager Instance { get; private set; }
+
+    public TMP_Text pointsText;
+    public LevelTimer levelTimer;
+    public float bonusSeconds = 5f;
+
+    public int Points { get; private set; }
+    public int TotalCrystals { get; private set; }
+
+    void Awake()
     {
-        
+        Instance = this;
     }
 
-    // Update is called once per frame
-    void Update()
+    void Start()
     {
-        
+        TotalCrystals = FindObjectsByType<Collectible>().Length;
+        UpdateUI();
+    }
+
+    public void Collect()
+    {
+        Points++;
+
+        if (levelTimer != null)
+            levelTimer.AddTime(bonusSeconds);
+
+        UpdateUI();
+    }
+
+    void UpdateUI()
+    {
+        if (pointsText != null)
+            pointsText.text = "Crystals: " + Points + "/" + TotalCrystals;
     }
 }

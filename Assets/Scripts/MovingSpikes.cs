@@ -35,9 +35,7 @@ public class MovingSpikes : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            SceneManager.LoadScene(
-                SceneManager.GetActiveScene().buildIndex
-            );
+            GameUI.Fail("Spiked!");
         }
     }
 }

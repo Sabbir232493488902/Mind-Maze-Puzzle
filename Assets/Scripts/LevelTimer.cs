@@ -51,8 +51,15 @@ public class LevelTimer : MonoBehaviour
 
     void RestartLevel()
     {
-        SceneManager.LoadScene(
-            SceneManager.GetActiveScene().buildIndex
-        );
+        GameUI.Fail("Time's up!");
+    }
+
+    public float TimeRemaining => timeRemaining;
+
+    public void AddTime(float seconds)
+    {
+        if (timerEnded) return;
+        timeRemaining += seconds;
+        UpdateTimerUI();
     }
 }
